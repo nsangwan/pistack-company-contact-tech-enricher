@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "company-contact-tech-enricher",
+  "title": "PiStack Company Contact, Social & Tech Stack Enricher",
+  "version": "1.0",
+  "buildTag": "latest",
+  "description": "Get public contacts, social profiles, business pages, technology and email DNS from company domains.",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

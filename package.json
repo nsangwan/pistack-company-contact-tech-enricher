@@ -1,0 +1,33 @@
+{
+  "name": "pistack-company-contact-tech-enricher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enrich company domains with public contacts, business links, technology and email DNS.",
+  "type": "module",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "start": "node dist/main.js",
+    "dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.8.0",
+    "cheerio": "^1.2.0",
+    "ipaddr.js": "^2.5.0",
+    "libphonenumber-js": "^1.13.18",
+    "tldts": "^7.6.7",
+    "undici": "^7.30.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

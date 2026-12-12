@@ -1,0 +1,72 @@
+{
+  "title": "Company enrichment input",
+  "description": "Look up public contacts, social profiles, business pages, website technology and email DNS for company domains.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company domains or website URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Enter one hostname or HTTP(S) URL per line. URLs are reduced to their site origin.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "default": [
+        "stripe.com",
+        "linear.app",
+        "apify.com"
+      ],
+      "prefill": [
+        "stripe.com",
+        "linear.app",
+        "apify.com"
+      ]
+    },
+    "maxPagesPerDomain": {
+      "title": "Maximum additional pages per domain",
+      "type": "integer",
+      "editor": "number",
+      "description": "Maximum high-signal internal pages to fetch after the homepage.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 15
+    },
+    "checkDns": {
+      "title": "Check email DNS",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Check website-domain MX, SPF and DMARC and extracted email-domain MX.",
+      "default": true
+    },
+    "includeRawContacts": {
+      "title": "Include email details",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Include per-email role/personal classification, source URL and MX result. Email addresses remain in the emails array.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrent domains",
+      "type": "integer",
+      "editor": "number",
+      "description": "Maximum number of company domains enriched at once.",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "requestTimeoutMs": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "editor": "number",
+      "description": "Wall-clock limit for an HTML page, including redirects, retries and reading the response.",
+      "default": 10000,
+      "minimum": 3000,
+      "maximum": 30000
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

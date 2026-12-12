@@ -1,0 +1,376 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string",
+        "description": "Normalized input hostname.",
+        "example": "stripe.com"
+      },
+      "websiteUrl": {
+        "type": "string",
+        "description": "Homepage URL after redirects, or attempted URL on failure."
+      },
+      "status": {
+        "type": "string",
+        "description": "Whether the homepage was fetched as HTML.",
+        "enum": [
+          "ok",
+          "homepage_failed"
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Homepage failure description, if applicable."
+      },
+      "companyName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Organization name from the site's JSON-LD."
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Organization description from the site's JSON-LD."
+      },
+      "logoUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Organization logo from the site's JSON-LD."
+      },
+      "emails": {
+        "type": "array",
+        "description": "Unique public email addresses that passed syntax and placeholder filtering.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "emailDetails": {
+        "type": "array",
+        "description": "Optional classification, source page and MX status for each email.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "description": "Normalized email address."
+            },
+            "type": {
+              "type": "string",
+              "description": "Inferred contact type.",
+              "enum": [
+                "role",
+                "personal"
+              ]
+            },
+            "sourceUrl": {
+              "type": "string",
+              "description": "First scanned page where this email was found."
+            },
+            "hasMx": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Whether the email's domain advertises a non-null MX. Null if unknown or disabled."
+            }
+          },
+          "required": [
+            "email",
+            "type",
+            "sourceUrl",
+            "hasMx"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "phones": {
+        "type": "array",
+        "description": "Unique public phone numbers.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "raw": {
+              "type": "string",
+              "description": "Phone as published."
+            },
+            "e164": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "E.164 number when the country and number could be validated."
+            },
+            "extension": {
+              "type": "string",
+              "description": "Published extension when present."
+            }
+          },
+          "required": [
+            "raw",
+            "e164"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "socials": {
+        "type": "object",
+        "description": "Canonical public social profile URLs by platform.",
+        "properties": {
+          "linkedinCompany": {
+            "type": "array",
+            "description": "LinkedIn company and school pages.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "linkedinPerson": {
+            "type": "array",
+            "description": "LinkedIn personal profiles.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "twitter": {
+            "type": "array",
+            "description": "X profiles.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "github": {
+            "type": "array",
+            "description": "GitHub profiles or organizations.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "youtube": {
+            "type": "array",
+            "description": "YouTube channels.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "instagram": {
+            "type": "array",
+            "description": "Instagram profiles.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "facebook": {
+            "type": "array",
+            "description": "Facebook profiles or pages.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tiktok": {
+            "type": "array",
+            "description": "TikTok profiles.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "linkedinCompany",
+          "linkedinPerson",
+          "twitter",
+          "github",
+          "youtube",
+          "instagram",
+          "facebook",
+          "tiktok"
+        ],
+        "additionalProperties": false
+      },
+      "techStack": {
+        "type": "array",
+        "description": "Technologies identified by deterministic website signatures.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Detected technology."
+            },
+            "category": {
+              "type": "string",
+              "description": "Technology category.",
+              "enum": [
+                "E-commerce",
+                "Payments",
+                "CRM/Marketing",
+                "Support",
+                "Analytics",
+                "Cloud/CDN",
+                "Frameworks",
+                "ATS"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "pricingUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Linked pricing or plans page."
+      },
+      "careersUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Linked careers page or hosted job board."
+      },
+      "docsUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Linked documentation or developer site."
+      },
+      "blogUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Linked company blog."
+      },
+      "contactUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Linked contact page."
+      },
+      "privacyUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Linked privacy policy or notice."
+      },
+      "hasMx": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the input domain advertises a non-null MX. Null if unknown or disabled."
+      },
+      "mxProvider": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Provider inferred from the highest-priority MX, or null if no provider is available.",
+        "enum": [
+          "Google Workspace",
+          "Microsoft 365",
+          "Cloudflare",
+          "Proton",
+          "Zoho",
+          "Fastmail",
+          "Other",
+          null
+        ]
+      },
+      "hasSpf": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the input domain advertises SPF. Null if unknown or disabled."
+      },
+      "hasDmarc": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the input domain publishes a DMARC TXT record. Null if unknown or disabled."
+      },
+      "pagesScanned": {
+        "type": "array",
+        "description": "Final URLs of successful HTML responses used for enrichment, homepage first.",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "domain",
+      "websiteUrl",
+      "status",
+      "error",
+      "companyName",
+      "description",
+      "logoUrl",
+      "emails",
+      "phones",
+      "socials",
+      "techStack",
+      "pricingUrl",
+      "careersUrl",
+      "docsUrl",
+      "blogUrl",
+      "contactUrl",
+      "privacyUrl",
+      "hasMx",
+      "mxProvider",
+      "hasSpf",
+      "hasDmarc",
+      "pagesScanned"
+    ],
+    "additionalProperties": false
+  },
+  "views": {
+    "overview": {
+      "title": "Company enrichment",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "companyName",
+          "websiteUrl",
+          "emails",
+          "phones",
+          "socials",
+          "techStack",
+          "pricingUrl",
+          "careersUrl",
+          "docsUrl",
+          "blogUrl",
+          "contactUrl",
+          "privacyUrl",
+          "hasMx",
+          "mxProvider",
+          "hasSpf",
+          "hasDmarc"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
